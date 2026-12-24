@@ -9,11 +9,41 @@
   <img src="https://img.shields.io/badge/Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle" />
 </p>
 
+<!-- sahne: ana -->
+
+One row goes in and one price comes out. The pictures on this page follow the first house in `test.csv`, Id 1461, one of the houses the notebook has to price.
+
 Predicting house sale prices in Ames, Iowa with a blend of Kernel Ridge, Ridge and XGBoost, tuned with Optuna. Built for Kaggle's [Housing Prices Competition for Kaggle Learn Users](https://www.kaggle.com/competitions/home-data-for-ml-course).
 
 **Result: 59th place on the public leaderboard with a score of 13,044** (mean absolute error in US dollars, November 2025).
 
 <img width="1336" height="199" alt="Kaggle leaderboard entry: rank 59, score 13044.22752" src="https://github.com/user-attachments/assets/34ce7643-9a0f-45f9-b7bb-9d26cb71b050" />
+
+## One house, from row to price
+
+### 1. The blanks get a meaning
+
+<!-- sahne: temizlik -->
+
+The row for house 1461 says `NA` under `Alley`, `PoolQC` and `FireplaceQu`. Here that means the house has no alley access, pool or fireplace, so the notebook writes `None` and, for the two quality ratings, turns it into 0.
+
+### 2. New columns from old ones
+
+<!-- sahne: ozellikler -->
+
+The transformer then adds up the floor areas and bathrooms, works out how old the house was when it was sold, and notes whether it has things like a garage or a second floor. Numbers are scaled and text columns are split into yes or no columns before any model sees them.
+
+### 3. Three models read the same house
+
+<!-- sahne: modeller -->
+
+Kernel Ridge, Ridge and XGBoost each make their own guess. All three learned from the 1,446 training houses left after outlier removal, and they guess the logarithm of the price, not the price itself.
+
+### 4. Three guesses become one price
+
+<!-- sahne: fiyat -->
+
+The guesses are mixed with weights of 0.40, 0.40 and 0.10 and turned back into dollars. Those weights add up to 0.90, so the mix has to be divided by 0.90 first; the notebook does not do this yet, as the note on the blend weights below explains.
 
 ## How it works
 
