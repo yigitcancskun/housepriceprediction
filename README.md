@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle" />
 </p>
 
-<!-- sahne: ana -->
+<p align="center"><img src="assets/readme/ana.gif" width="840" alt="A quiet street in daylight. The data row for House 1461 moves along a bench: it is cleaned, gains new features and passes 3 models side by side. It comes back to the house as a price tag that says &quot;$ ?&quot;."></p>
 
 Predicting house sale prices in Ames, Iowa with a blend of Kernel Ridge, Ridge and XGBoost, tuned with Optuna. Built for Kaggle's [Housing Prices Competition for Kaggle Learn Users](https://www.kaggle.com/competitions/home-data-for-ml-course).
 
@@ -23,25 +23,25 @@ One row goes in and one price comes out. The pictures on this page follow the fi
 
 ### 1. The blanks get a meaning
 
-<!-- sahne: temizlik -->
+<p align="center"><img src="assets/readme/temizlik.gif" width="840" alt="Four cards from the row are cleaned. Alley goes from NA to None. PoolQC and FireplaceQu go from NA to None and then to 0. Fence goes from MnPrv to 3."></p>
 
 The row for house 1461 says `NA` under `Alley`, `PoolQC` and `FireplaceQu`. Here that means the house has no alley access, pool or fireplace, so the notebook writes `None` and, for the two quality ratings, turns it into 0.
 
 ### 2. New columns from old ones
 
-<!-- sahne: ozellikler -->
+<p align="center"><img src="assets/readme/ozellikler.gif" width="840" alt="Floor blocks are stacked into TotalSF, with an empty outline where a second floor would be. Bathrooms are collected into TotalBath and two calendar pages give HouseAge. Flags read HasGarage 1, HasBsmt 1, Has2ndFlr 0, HasFireplace 0, HasPool 0."></p>
 
 The transformer then adds up the floor areas and bathrooms, works out how old the house was when it was sold, and notes whether it has things like a garage or a second floor. Numbers are scaled and text columns are split into yes or no columns before any model sees them.
 
 ### 3. Three models read the same house
 
-<!-- sahne: modeller -->
+<p align="center"><img src="assets/readme/modeller.gif" width="840" alt="Three machines, Kernel Ridge, Ridge and XGBoost, stand side by side in front of rows of small houses with the words &quot;learned from 1,446 houses&quot;. Each takes a copy of the same row and prints its own guess of the log price; no number is shown."></p>
 
 Kernel Ridge, Ridge and XGBoost each make their own guess. All three learned from the 1,446 training houses left after outlier removal, and they guess the logarithm of the price, not the price itself.
 
 ### 4. Three guesses become one price
 
-<!-- sahne: fiyat -->
+<p align="center"><img src="assets/readme/fiyat.gif" width="840" alt="Three guesses are poured into one container, the weighted blend. It runs through a lever labelled expm1 and a price tag that says &quot;$ ?&quot; is hung on the house."></p>
 
 The guesses are mixed with weights of 0.40, 0.40 and 0.10 and turned back into dollars. Those weights add up to 0.90, so the mix has to be divided by 0.90 first; the notebook does not do this yet, as the note on the blend weights below explains.
 
