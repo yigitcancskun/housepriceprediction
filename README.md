@@ -25,13 +25,13 @@ One row goes in and one price comes out. The pictures on this page follow the fi
 
 <p align="center"><img src="assets/readme/temizlik.gif" width="840" alt="Four cards from the row are cleaned. Alley goes from NA to None. PoolQC and FireplaceQu go from NA to None and then to 0. Fence goes from MnPrv to 3."></p>
 
-The row for house 1461 says `NA` under `Alley`, `PoolQC` and `FireplaceQu`. Here that means the house has no alley access, pool or fireplace, so the notebook writes `None` and, for the two quality ratings, turns it into 0.
+The row for house 1461 says `NA` under `Alley`, `PoolQC` and `FireplaceQu`. Here that means the house has no alley access, pool or fireplace, so the notebook writes `None` and, for the two quality ratings, turns it into 0. The fence type, `MnPrv`, becomes 3, its place in an ordered list of fence types.
 
 ### 2. New columns from old ones
 
 <p align="center"><img src="assets/readme/ozellikler.gif" width="840" alt="Floor blocks are stacked into TotalSF, with an empty outline where a second floor would be. One bathroom goes into TotalBath and two calendar pages give HouseAge. Flags read HasGarage 1, HasBsmt 1, Has2ndFlr 0, HasFireplace 0, HasPool 0."></p>
 
-The transformer then adds up the floor areas and bathrooms, works out how old the house was when it was sold, and notes whether it has things like a garage or a second floor. Numbers are scaled and text columns are split into yes or no columns before any model sees them.
+The transformer then adds up the floor areas and bathrooms, works out how old the house was when it was sold, and notes whether it has things like a garage or a second floor. Numbers are scaled and the remaining text columns are split into yes-or-no columns before any model sees them.
 
 ### 3. Three models read the same house
 
@@ -41,9 +41,9 @@ Kernel Ridge, Ridge and XGBoost each make their own guess. All three learned fro
 
 ### 4. Three guesses become one price
 
-<p align="center"><img src="assets/readme/fiyat.gif" width="840" alt="Three guesses are poured into one container, the weighted blend. It runs through a lever labelled expm1 and a price tag that says &quot;$ ?&quot; is hung on the house."></p>
+<p align="center"><img src="assets/readme/fiyat.gif" width="840" alt="Three guesses are poured into one container, the weighted blend. It runs through a machine labelled expm1 and a price tag that says &quot;$ ?&quot; is hung on the house."></p>
 
-The guesses are mixed with weights of 0.40, 0.40 and 0.10 and turned back into dollars. Those weights add up to 0.90, so the mix has to be divided by 0.90 first; the notebook does not do this yet, as the note on the blend weights below explains.
+The guesses are mixed with weights of 0.40, 0.40 and 0.10 and turned back into dollars. Those weights add up to 0.90, so the mix has to be divided by 0.90 first; the notebook does not do this yet, as the note on the blend weights below explains. The price tag keeps its question mark because the notebook does not store a prediction for this house.
 
 ## How it works
 
