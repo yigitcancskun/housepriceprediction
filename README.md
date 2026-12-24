@@ -11,8 +11,6 @@
 
 <!-- sahne: ana -->
 
-One row goes in and one price comes out. The pictures on this page follow the first house in `test.csv`, Id 1461, one of the houses the notebook has to price.
-
 Predicting house sale prices in Ames, Iowa with a blend of Kernel Ridge, Ridge and XGBoost, tuned with Optuna. Built for Kaggle's [Housing Prices Competition for Kaggle Learn Users](https://www.kaggle.com/competitions/home-data-for-ml-course).
 
 **Result: 59th place on the public leaderboard with a score of 13,044** (mean absolute error in US dollars, November 2025).
@@ -20,6 +18,8 @@ Predicting house sale prices in Ames, Iowa with a blend of Kernel Ridge, Ridge a
 <img width="1336" height="199" alt="Kaggle leaderboard entry: rank 59, score 13044.22752" src="https://github.com/user-attachments/assets/34ce7643-9a0f-45f9-b7bb-9d26cb71b050" />
 
 ## One house, from row to price
+
+One row goes in and one price comes out. The pictures on this page follow the first house in `test.csv`, Id 1461, one of the houses the notebook has to price.
 
 ### 1. The blanks get a meaning
 
