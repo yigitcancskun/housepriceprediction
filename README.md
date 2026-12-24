@@ -1,4 +1,4 @@
-# Housing Prices Competition for Kaggle Learn Users
+# House Price Prediction
 
 <p align="left">
   <a href="https://github.com/yigitcancskun/housepriceprediction"><img src="https://img.shields.io/badge/GitHub-yigitcancskun%2Fhousepriceprediction-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
@@ -9,14 +9,79 @@
   <img src="https://img.shields.io/badge/Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white" alt="Kaggle" />
 </p>
 
-I took EDA codes from this link : https://www.kaggle.com/code/computervisi/eda-housing-prices-competition/notebook
+Predicting house sale prices in Ames, Iowa with a blend of Kernel Ridge, Ridge and XGBoost, tuned with Optuna. Built for Kaggle's [Housing Prices Competition for Kaggle Learn Users](https://www.kaggle.com/competitions/home-data-for-ml-course).
 
-In this competition, I used:
-1- Numpy, Pandas, OneHotEncoder and StandardScaler for Data Preprocessing.
-2- Class structure and pipelines for Feature Engineering and more.
-3- Optuna for Hyperparameter Tuning.
-4- I stacked the models with their RMSE Score.
+**Result: 59th place on the public leaderboard with a score of 13,044** (mean absolute error in US dollars, November 2025).
 
+<img width="1336" height="199" alt="Kaggle leaderboard entry: rank 59, score 13044.22752" src="https://github.com/user-attachments/assets/34ce7643-9a0f-45f9-b7bb-9d26cb71b050" />
 
+## How it works
 
-<img width="1336" height="199" alt="image" src="https://github.com/user-attachments/assets/34ce7643-9a0f-45f9-b7bb-9d26cb71b050" />
+```mermaid
+flowchart LR
+    A[Raw data<br/>79 features] --> B[HouseFeatureTransformer<br/>clean, engineer, encode]
+    B --> C[StandardScaler +<br/>OneHotEncoder]
+    C --> D[Kernel Ridge]
+    C --> E[Ridge]
+    C --> F[XGBoost]
+    D --> G[Weighted blend]
+    E --> G
+    F --> G
+    G --> H[Sale price]
+```
+
+1. **Outlier removal.** 14 of the 1,460 training rows are dropped: prices above the 99.5th percentile, living area above 4,000 sq ft and lots above 100,000 sq ft.
+2. **Log target.** Models are trained on `log1p(SalePrice)`, and predictions are converted back with `expm1`.
+3. **Feature engineering.** A custom scikit-learn transformer does all the cleaning and feature work (details below).
+4. **Tuning.** Optuna runs 50 trials per model, scored by RMSE on the log price with 5-fold cross-validation.
+5. **Blending.** The three predictions are combined as a weighted sum on the log scale.
+
+### Feature engineering
+
+`HouseFeatureTransformer` sits inside each model's pipeline, so the neighborhood medians it learns come only from the training folds during cross-validation.
+
+| Step | What it does |
+|---|---|
+| Missing values | `None` or 0 where the house lacks the feature (no garage, no basement); neighborhood median for `LotFrontage`; most frequent value for the remaining categories |
+| New features | `TotalSF`, `TotalBath`, `HouseAge`, `RemodAge`, and flags for pool, second floor, garage, basement and fireplace |
+| Ordinal encoding | Quality ratings such as `Po` to `Ex` become ordered numbers |
+| Skewed features | `log1p` on 15 columns, including `LotArea`, `GrLivArea` and `TotalSF` |
+| Cleanup | Drops the source columns that the new features replace |
+
+## Cross-validation results
+
+5-fold out-of-fold scores on the 1,446 remaining training rows:
+
+| Model | RMSE (log price) | MAE (USD) |
+|---|---:|---:|
+| Kernel Ridge | 0.1103 | 12,699 |
+| Ridge | 0.1104 | 13,026 |
+| XGBoost | 0.1151 | 13,405 |
+| **Blend** | **0.1089** | **12,612** |
+
+The blend beats every single model. These scores come from a rerun with a fixed Optuna seed. Hyperparameters were tuned on the same folds, so the scores are slightly optimistic. The notebook does not fix the seed, so your numbers may differ a little.
+
+> **Note on the blend weights:** the notebook uses 0.40 Kernel Ridge, 0.40 Ridge and 0.10 XGBoost, which add up to 0.90. On the log scale this makes the predicted prices far too low. Divide the blended value by 0.90 before `expm1`, as was done for the table above.
+
+## Run it
+
+```bash
+git clone https://github.com/yigitcancskun/housepriceprediction.git
+cd housepriceprediction
+pip install pandas seaborn matplotlib scikit-learn xgboost optuna jupyter
+jupyter notebook eda-housing-prices-competition.ipynb
+```
+
+Run all cells. Tuning takes a few minutes, and the predictions are saved to `submission_stacked.csv`.
+
+## Files
+
+| File | Contents |
+|---|---|
+| `eda-housing-prices-competition.ipynb` | Data exploration, feature engineering, tuning and blending |
+| `train.csv` | 1,460 houses with sale prices |
+| `test.csv` | 1,459 houses to predict |
+
+## Credits
+
+The exploratory data analysis is based on [EDA_Housing_Prices_Competition](https://www.kaggle.com/code/computervisi/eda-housing-prices-competition/notebook) by computervisi on Kaggle. The data comes from the [Kaggle competition](https://www.kaggle.com/competitions/home-data-for-ml-course/data).
