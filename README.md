@@ -29,7 +29,7 @@ The row for house 1461 says `NA` under `Alley`, `PoolQC` and `FireplaceQu`. Here
 
 ### 2. New columns from old ones
 
-<p align="center"><img src="assets/readme/ozellikler.gif" width="840" alt="Floor blocks are stacked into TotalSF, with an empty outline where a second floor would be. Bathrooms are collected into TotalBath and two calendar pages give HouseAge. Flags read HasGarage 1, HasBsmt 1, Has2ndFlr 0, HasFireplace 0, HasPool 0."></p>
+<p align="center"><img src="assets/readme/ozellikler.gif" width="840" alt="Floor blocks are stacked into TotalSF, with an empty outline where a second floor would be. One bathroom goes into TotalBath and two calendar pages give HouseAge. Flags read HasGarage 1, HasBsmt 1, Has2ndFlr 0, HasFireplace 0, HasPool 0."></p>
 
 The transformer then adds up the floor areas and bathrooms, works out how old the house was when it was sold, and notes whether it has things like a garage or a second floor. Numbers are scaled and text columns are split into yes or no columns before any model sees them.
 
